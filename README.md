@@ -2,6 +2,10 @@
 
 A small desktop calculator built with Python and Tkinter, inspired by the classic iPhone calculator layout. The project demonstrates event-driven programming, GUI development and separation of application logic from the interface.
 
+## Screenshot
+
+![iPhone-style calculator showing a completed calculation](docs/screenshot.png)
+
 ## Features
 
 - Dark, iPhone-inspired interface with mouse and keyboard support.
