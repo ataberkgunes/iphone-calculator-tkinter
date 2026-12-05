@@ -1,87 +1,64 @@
-# iPhone Style Calculator (Python – Tkinter)
+# iPhone-Style Calculator
 
-This project is a **GUI-based calculator application** developed using **Python** and the **Tkinter** library.  
-The interface and behavior are inspired by the **iPhone calculator**, aiming to provide a clean and user-friendly experience.
-
----
-
-## Project Overview
-
-The application supports basic arithmetic operations and keyboard input, while visually resembling the iOS calculator layout.  
-It is designed as a small practical project to demonstrate **event-driven programming** and **GUI development** in Python.
-
----
+A small desktop calculator built with Python and Tkinter, inspired by the classic iPhone calculator layout. The project demonstrates event-driven programming, GUI development and separation of application logic from the interface.
 
 ## Features
 
-- iPhone-style dark calculator interface  
-- Basic arithmetic operations:
-  - Addition (+)
-  - Subtraction (−)
-  - Multiplication (×)
-  - Division (÷)
-  - Modulo (%)
-- Clear all (AC) functionality  
-- Sign toggle (+/−)  
-- Decimal number support  
-- Calculation history display  
-- Keyboard support:
-  - Numbers and operators
-  - Enter (=)
-  - Backspace
-  - Escape (AC)
+- Dark, iPhone-inspired interface with mouse and keyboard support.
+- Addition, subtraction, multiplication, division and modulo.
+- Decimal numbers, sign toggle, clear and backspace.
+- Previous expression display and error recovery.
+- Arithmetic-only expression evaluation without Python's `eval()`.
+- Independent calculation logic with unit tests.
 
----
+The % button performs modulo (remainder), rather than the iOS percentage operation.
 
-## Technologies Used
+## Run locally
 
-- **Python**
-- **Tkinter (GUI library)**
-
----
-
-## How to Run
-
-### Requirements
-- Python 3.x installed on your system
-
-### Run the Application
-
-1. Clone or download the project files.
-2. Open a terminal/command prompt in the project directory.
-3. Run the following command:
+Requires Python 3.10 or newer with Tkinter installed. On Debian/Ubuntu, install `python3-tk` if Tkinter is missing.
 
 ```bash
+git clone https://github.com/ataberkgunes/iphone-calculator-tkinter.git
+cd iphone-calculator-tkinter
 python calculator.py
 ```
 
----
+Use `python3` instead of `python` if required by your system.
 
-## Controls
+## Keyboard controls
 
-- **Mouse:** Click buttons on the calculator
-- **Keyboard:**
-  - `0–9` → Numbers
-  - `+ - * / %` → Operators
-  - `Enter` → Equals
-  - `Backspace` → Delete last character
-  - `Esc` → Clear all (AC)
-  - `<` key → Toggle sign (+/−)
+| Key | Action |
+| --- | --- |
+| 0–9 | Number input |
+| + - * / % | Arithmetic operators |
+| . or , | Decimal point |
+| Enter or = | Calculate |
+| Backspace | Remove last input |
+| Esc | Clear |
+| < | Toggle current operand sign |
 
----
+Entering a digit after a result starts a new calculation. An operator continues from the result.
 
-## Notes
+## Tests
 
-- The calculator uses Python’s `eval()` function for expression evaluation.
-- The project focuses on **UI behavior and interaction**, not advanced mathematical parsing.
-- Future improvements may include:
-  - Improved error handling
-  - Disabling backspace after result display
-  - Enhanced alerts (e.g., SweetAlert-style dialogs)
+```bash
+python -m unittest discover -s tests -v
+```
 
----
+The tests cover arithmetic precedence, validation, decimals, sign changes, operator replacement and error recovery. GitHub Actions runs them on Windows and Linux.
+
+## Project structure
+
+```text
+calculator.py         Tkinter interface
+calculator_engine.py  Arithmetic and calculator state
+tests/                Unit tests
+```
 
 ## Author
 
-**Ataberk Güneş**
+Ataberk Güneş
 
+## License
+
+MIT — see [LICENSE](LICENSE).
